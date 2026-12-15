@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>بانک من</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f5f5f5;font-family:Tahoma,Arial,sans-serif}
+header{background:#191919;padding:18px 16px;border-bottom:1px solid #b99645;position:sticky;top:0;z-index:2}
+.brand{font-size:23px;font-weight:bold;color:#e3c16e}.sub{font-size:12px;color:#bbb;margin-top:5px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#151515;position:sticky;top:76px;z-index:2}
+button,.btn{border:0;border-radius:10px;padding:11px 14px;background:#b99645;color:#111;font-weight:bold;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button{background:#292929;color:#eee}nav button.active{background:#b99645;color:#111}
+main{max-width:760px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}
+.card{background:#1b1b1b;border:1px solid #343434;border-radius:15px;padding:16px;margin:12px 0}
+h2{font-size:19px;color:#e3c16e;margin:5px 0 14px}.muted{color:#aaa;font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#242424;border:1px solid #444;border-radius:12px;padding:14px;text-align:center}
+label{display:block;font-size:13px;color:#ccc;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #555;background:#111;color:#fff;font:inherit}
+textarea{min-height:90px}.gold{color:#e3c16e}.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #333}
+.notice{background:#332b18;border:1px solid #8c7134;padding:11px;border-radius:10px;color:#f0d99c;font-size:12px;line-height:1.8}
+footer{text-align:center;color:#888;font-size:11px;padding:25px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}nav{top:76px}button{padding:10px}}
+</style></head>
+<body>
+<header><div class="brand">بانک من</div><div class="sub">همراه مالی شما | نسخه آزمایشی یکپارچه</div></header>
+<nav id="nav">
+<button class="active" onclick="show('home',this)">خانه</button>
+<button onclick="show('account',this)">حساب</button>
+<button onclick="show('wallet',this)">کیف پول</button>
+<button onclick="show('services',this)">خدمات</button>
+<button onclick="show('transfer',this)">انتقال</button>
+<button onclick="show('history',this)">تراکنش‌ها</button>
+<button onclick="show('support',this)">پشتیبانی</button>
+<button onclick="show('admin',this)">مدیریت</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="card"><h2>خوش آمدید به بانک من</h2><p class="muted">همه بخش‌های اصلی در یک صفحه جمع شده‌اند. برای دیدن هر بخش از نوار بالا استفاده کنید.</p><div class="notice">این نسخه فقط برای نمایش و آزمایش است؛ هیچ پول واقعی جابه‌جا نمی‌شود و موجودی‌ها واقعی نیستند.</div></div>
+<div class="grid">
+<div class="tile" onclick="showById('wallet')">💳<br>کیف پول</div><div class="tile" onclick="showById('services')">📱<br>شارژ و خدمات</div>
+<div class="tile" onclick="showById('transfer')">↔️<br>انتقال وجه</div><div class="tile" onclick="showById('history')">🧾<br>سوابق</div>
+</div></section>
+<section id="account" class="page"><div class="card"><h2>ورود و ثبت‌نام آزمایشی</h2>
+<label>شماره تلفن</label><input id="phone" inputmode="tel" placeholder="شماره تلفن همراه">
+<label>رمز عبور آزمایشی</label><input id="pass" type="password" placeholder="رمز دلخواه">
+<button onclick="demoLogin()">ورود / ثبت‌نام آزمایشی</button><p id="loginMsg" class="muted"></p>
+<div class="notice">برای نسخه واقعی، احراز هویت امن و پیامک یک‌بارمصرف باید از سرویس‌دهنده مجاز راه‌اندازی شود.</div></div></section>
+<section id="wallet" class="page"><div class="card"><h2>کیف پول چندارزی</h2>
+<div class="row"><span>تومان</span><b>۰</b></div><div class="row"><span>دلار</span><b>۰</b></div><div class="row"><span>یورو</span><b>۰</b></div><div class="row"><span>افغانی</span><b>۰</b></div>
+<p class="muted">موجودی‌ها نمایشی هستند. واریز و برداشت واقعی در این نسخه فعال نیست.</p></div></section>
+<section id="services" class="page"><div class="card"><h2>خدمات</h2><label>نوع خدمت</label><select id="service"><option>شارژ سیم‌کارت</option><option>بسته اینترنت</option><option>شارژ شاتل</option><option>پرداخت قبض آب</option><option>پرداخت قبض برق</option><option>پرداخت قبض گاز</option><option>قبض سیم‌کارت</option><option>خرید اعتبار بازی - یوسی</option><option>خرید الماس</option><option>خرید لوبیا</option></select>
+<label>شماره یا شناسه</label><input placeholder="شماره تلفن یا شناسه قبض/بازی">
+<label>مبلغ</label><input inputmode="numeric" placeholder="مبلغ به تومان">
+<button onclick="demoRequest('درخواست خدمت')">ثبت درخواست آزمایشی</button></div></section>
+<section id="transfer" class="page"><div class="card"><h2>انتقال وجه آزمایشی</h2><label>شماره گیرنده</label><input placeholder="شماره تلفن گیرنده">
+<label>مبلغ</label><input inputmode="numeric" placeholder="مبلغ">
+<label>توضیحات (اختیاری)</label><input placeholder="توضیحات">
+<button onclick="demoRequest('درخواست انتقال')">بررسی درخواست آزمایشی</button>
+<div class="notice">انتقال واقعی بین کشورها یا کارت‌ها تا زمان دریافت مجوزها و اتصال به ارائه‌دهنده مجاز قابل انجام نیست.</div></div></section>
+<section id="history" class="page"><div class="card"><h2>تاریخچه تراکنش‌ها</h2><p class="muted">هنوز تراکنش آزمایشی ثبت نشده است.</p><div id="historyList"></div></div></section>
+<section id="support" class="page"><div class="card"><h2>پشتیبانی پیامکی داخل برنامه</h2><label>پیام شما</label><textarea id="message" placeholder="پیام خود را بنویسید"></textarea><button onclick="sendSupport()">ارسال پیام آزمایشی</button><div id="supportMsg" class="muted"></div><p class="muted">در این نسخه پیام فقط روی همین صفحه نمایش داده می‌شود؛ به پشتیبان واقعی ارسال نمی‌شود.</p></div></section>
+<section id="admin" class="page"><div class="card"><h2>پنل مدیریت نمایشی</h2><div class="grid"><div class="tile">کاربران<br><b>۰</b></div><div class="tile">تراکنش‌ها<br><b>۰</b></div><div class="tile">کارمزد<br><b>۰</b></div><div class="tile">درخواست‌ها<br><b id="reqCount">۰</b></div></div><p class="muted">این پنل قفل مدیریتی و اتصال سرور ندارد و فقط ظاهر اولیه را نشان می‌دهد.</p></div></section>
+</main><footer>بانک من • نسخه آزمایشی • بدون اتصال مالی واقعی</footer>
+<script>
+let requests=0;
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('nav button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('active')}}
+function showById(id){show(id)}
+function demoLogin(){let p=document.getElementById('phone').value.trim();document.getElementById('loginMsg').textContent=p?'ورود نمایشی انجام شد.':'لطفاً شماره تلفن را وارد کنید.'}
+function demoRequest(name){requests++;document.getElementById('reqCount').textContent=String(requests);let el=document.getElementById('historyList');el.innerHTML='<div class="row"><span>'+name+'</span><b class="gold">ثبت آزمایشی</b></div>'+el.innerHTML;alert('درخواست فقط به‌صورت آزمایشی ثبت شد؛ هیچ پرداختی انجام نشد.')}
+function sendSupport(){let m=document.getElementById('message').value.trim();document.getElementById('supportMsg').textContent=m?'پیام آزمایشی شما ثبت شد: '+m:'لطفاً پیام را بنویسید.'}
+</script></body></html>
